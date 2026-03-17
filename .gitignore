@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local runtime/state
+logs/
+data/
+output/
+.playwright-cli/
+.codex/
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local backups and non-project artifacts
+openclaw_backup_20260315_090346/
+openclaw_bot_profiles/
