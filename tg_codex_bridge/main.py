@@ -312,6 +312,9 @@ def main() -> None:
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
+    # Avoid leaking bot token via request URLs in INFO logs.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
     config = AppConfig.load()
     app = create_application(config)
     loop = asyncio.new_event_loop()
